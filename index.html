@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8">
+  <title>Design Poli-web - Home</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <header class="navbar">
+    <a class="brand" href="index.html">
+      <img src="assets/img/logo.png" alt="logo">
+      <span>Design Poli-web</span>
+    </a>
+    <nav class="nav-links">
+      <a href="index.html">Inicio</a>
+      <a href="#">Nosotros</a>
+      <a href="#servicios">Servicios</a>
+      <a href="#">Contacto</a>
+      <a href="login.html" class="cta">Login</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- SLIDER -->
+    <div class="slider" id="main-slider">
+      <div class="slides">
+        <div class="slide"><img src="assets/img/slider-1.png" alt="slide1"></div>
+        <div class="slide"><img src="assets/img/slider-2.png" alt="slide2"></div>
+        <div class="slide"><img src="assets/img/slider-3.png" alt="slide3"></div>
+      </div>
+      <div class="controls">
+        <button class="btn-slide prev">◀</button>
+        <button class="btn-slide next">▶</button>
+      </div>
+    </div>
+
+    <!-- NOSOTROS -->
+    <section class="section nosotros" id="nosotros">
+
+      <div>
+        <h2>Nosotros</h2>
+        <p>Somos una empresa de servicios tecnológicos y soluciones digitales con una misión clara: impulsar su negocio
+          hacia el futuro.<br> No solo creamos proyectos, sino que entregamos soluciones integrales diseñadas para generar resultados
+          medibles y sostenibles. Nuestra promesa es calidad innegociable y un enfoque obsesivo en la satisfacción total
+          del cliente, asegurando que cada inversión tecnológica se traduzca en éxito real para su empresa.</p>
+      </div>
+      <img src="assets/img/nosotros.jpg" alt="Nosotros (REEMPLAZAR)">
+    </section>
+
+    <!-- SERVICIOS -->
+    <section class="section" id="servicios">
+      <h2>Servicios</h2>
+      <div class="servicios-grid" id="home-services">
+        <!-- tarjetas generadas por JS -->
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <div class="container" style="display:flex;gap:20px;flex-wrap:wrap;">
+        <div class="col" style="flex:1">
+          <strong>Contacta</strong>
+          <span>Tel: +57 310 000000</span>
+          <span>Email: info@designpoliweb.com</span>
+        </div>
+        <div class="col" style="flex:1">
+          <strong>Dirección</strong>
+          <span>Calle 36 # 123, Bogotá, Colombia</span>
+        </div>
+        <div class="col" style="flex:1">
+          <strong>Redes</strong>
+          <span>Facebook | Instagram | LinkedIn</span>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <script src="js/app.js"></script>
+  <script>
+    // inicializaciones
+    initSlider('main-slider');
+    renderHomeServices('home-services');
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Panel - Servicios</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="navbar">
+    <a class="brand" href="index.html"><img src="assets/img/logo.png" alt="logo"> Design Poli-web</a>
+    <nav class="nav-links">
+      <a href="index.html">Ver sitio</a>
+      <a href="#" id="logoutBtn">Cerrar sesión</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div class="admin-layout">
+      <aside class="sidebar">
+        <nav>
+          <a href="panel-servicios.html">Dashboard</a>
+          <a href="panel-servicios.html">Servicios</a>
+          <a href="panel-usuarios.html">Base de datos de usuarios</a>
+          <a href="#">Reportes</a>
+          <a href="#" onclick="localStorage.removeItem('isAdmin');window.location='index.html'">Cerrar sesión</a>
+        </nav>
+      </aside>
+
+      <section class="content">
+        <div class="section">
+          <h2>Servicios</h2>
+          <!-- Formulario para añadir o editar -->
+          <form id="service-form" class="form-inline" style="margin-bottom:12px;">
+            <input name="id" placeholder="ID (dejar vacío para nuevo)" class="input">
+            <input name="nombre" placeholder="Nombre" class="input" required>
+            <input name="precio" placeholder="Precio" class="input" required>
+            <input name="stock" placeholder="Stock" class="input" required>
+            <input name="img" placeholder="URL imagen (assets/img/...)" class="input">
+            <input name="descripcion" placeholder="Descripción rápida" class="input" style="flex:1">
+            <button class="btn" type="submit">Guardar</button>
+          </form>
+
+          <table class="table" id="services-table">
+            <thead>
+              <tr><th>SKU</th><th>Imagen</th><th>Nombre</th><th>Stock</th><th>Precio</th><th>Acciones</th></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="js/app.js"></script>
+  <script>
+
+    if(!localStorage.getItem('isAdmin')){ }
+    renderServicesTable('services-table');
+    setupAddService('service-form','services-table');
+  </script>
+</body>
+</html>

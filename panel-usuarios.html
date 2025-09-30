@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Panel - Usuarios</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="navbar">
+    <a class="brand" href="index.html"><img src="assets/img/logo.png" alt="logo"> Design Poli-web</a>
+    <nav class="nav-links">
+      <a href="panel-servicios.html">Servicios</a>
+      <a href="#" onclick="localStorage.removeItem('isAdmin');window.location='index.html'">Cerrar sesión</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div class="admin-layout">
+      <aside class="sidebar">
+        <nav>
+          <a href="panel-servicios.html">Dashboard</a>
+          <a href="panel-servicios.html">Servicios</a>
+          <a href="panel-usuarios.html">Base de datos de usuarios</a>
+        </nav>
+      </aside>
+
+      <section class="content">
+        <div class="section">
+          <h2>Usuarios</h2>
+
+          <form id="user-form" class="form-inline" style="margin-bottom:12px;">
+            <input name="id" placeholder="ID (vacío = nuevo)" class="input">
+            <input name="nombre" placeholder="Nombre" class="input">
+            <input name="email" placeholder="Email" class="input">
+            <input name="telefono" placeholder="Teléfono" class="input">
+            <input name="direccion" placeholder="Dirección" class="input" style="flex:1">
+            <button class="btn" type="submit">Guardar</button>
+          </form>
+
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+            <input placeholder="Buscar por nombre o ID" oninput="(function(q){ /* búsqueda simple */ const val=q.value.toLowerCase(); const rows=document.querySelectorAll('#users-table tbody tr'); rows.forEach(r=>{ r.style.display = (r.innerText.toLowerCase().includes(val)) ? '' : 'none'; });})(this)" class="input" style="width:50%;">
+            <div class="pagination"><button class="btn secondary">◀</button><button class="btn secondary">▶</button></div>
+          </div>
+
+          <table class="table" id="users-table">
+            <thead><tr><th>ID</th><th>Nombre</th><th>Email</th><th>Teléfono</th><th>Dirección</th><th>Acciones</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="js/app.js"></script>
+  <script>
+    renderUsersTable('users-table');
+    setupAddUser('user-form','users-table');
+  </script>
+</body>
+</html>
