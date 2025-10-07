@@ -39,10 +39,20 @@ const sampleUsers = [
 ];
 
 /* SIEMPRE SOBRESCRIBIR DATOS */
-function ensureData(){
-  localStorage.setItem('services', JSON.stringify(sampleServices));
-  localStorage.setItem('users', JSON.stringify(sampleUsers));
+async function ensureData(){
+  // Si ya existen datos, no se hace nada
+  if(localStorage.getItem('services') && localStorage.getItem('users')) return;
+
+  try {
+    const services = await fetch('services.json').then(res => res.json());
+    const users = await fetch('users.json').then(res => res.json());
+    localStorage.setItem('services', JSON.stringify(services));
+    localStorage.setItem('users', JSON.stringify(users));
+  } catch (error) {
+    console.error("Error al cargar archivos JSON:", error);
+  }
 }
+
 ensureData();
 
 /* CRUD */
@@ -251,6 +261,18 @@ function deleteUser(id){
   saveUsers(users);
   renderUsersTable('users-table');
 }
+
+function exportData(type){
+  const data = localStorage.getItem(type);
+  const blob = new Blob([data], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `${type}.json`;
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
 
 /* Exportar para uso en HTML */
 window.initSlider = initSlider;

@@ -1,0 +1,5 @@
+[
+  { "id": "S001", "nombre": "Desarrollo de Páginas Web Corporativas", "precio": 2500000, "stock": 5, "img": "assets/img/web-corporativa.jpg", "descripcion": "Sitios web profesionales adaptados a la identidad de tu empresa." },
+  { "id": "S002", "nombre": "Tienda Virtual (E-commerce)", "precio": 3800000, "stock": 3, "img": "assets/img/ecommerce.jpg", "descripcion": "Plataforma de ventas online con pasarela de pagos." },
+  { "id": "S003", "nombre": "Migración a la Nube", "precio": 4200000, "stock": 4, "img": "assets/img/cloud.jpg", "descripcion": "Traslado de servidores y bases de datos a la nube." }
+]

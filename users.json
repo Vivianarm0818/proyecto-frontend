@@ -1,0 +1,4 @@
+[
+  { "id": "U001", "nombre": "Carlos Pérez", "email": "carlos@mail.com", "telefono": "3101234567", "direccion": "Bogotá" },
+  { "id": "U002", "nombre": "Luisa Gómez", "email": "luisa@mail.com", "telefono": "3129876543", "direccion": "Ibagué" }
+]
